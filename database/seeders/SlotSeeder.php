@@ -16,7 +16,7 @@ class SlotSeeder extends Seeder
 
         // Generate slot untuk 14 hari ke depan mulai hari ini
         $startDate = Carbon::today();
-        $days = 14;
+        $days = 7;
 
         foreach ($courts as $court) {
             $openHour  = (int) substr($court->venue->open_time, 0, 2);
@@ -29,8 +29,6 @@ class SlotSeeder extends Seeder
                     $start = sprintf('%02d:00:00', $hour);
                     $end   = sprintf('%02d:00:00', $hour + 1);
 
-                    // Simulasi beberapa slot sudah terisi secara acak
-                    // Weekend lebih ramai (booked rate lebih tinggi)
                     $isWeekend = $date->isWeekend();
                     $bookedChance = $isWeekend ? 55 : 30;
                     $status = (rand(1, 100) <= $bookedChance) ? 'booked' : 'open';

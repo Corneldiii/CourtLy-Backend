@@ -11,3 +11,4 @@ Route::get('/user', function (Request $request) {
 
 Route::get('venue', [VenueController::class, 'index']);
 Route::get('/display', [VenueController::class, 'display']);
+Route::get('/display/{id}', [VenueController::class, 'detailDisplay']);
