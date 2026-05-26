@@ -56,7 +56,7 @@ class VenueController extends Controller
                 'closeTime' => $venue->close_time,
                 'mapsLink'      => $venue->mapsLink,
                 'courts'        => $venue->courts->map(fn($c) => [
-                    'court_id' => $c->court_id,
+                    'court_id' => $c->id,
                     'name'           => $c->name,
                     'sport_type'     => $c->sport_type,
                     'price_per_hour' => $c->price_per_hour,
