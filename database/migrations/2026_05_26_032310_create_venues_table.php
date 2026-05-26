@@ -15,6 +15,7 @@ return new class extends Migration
             $table->text('address');
             $table->string('city')->default('Purbalingga');
             $table->string('district')->nullable();
+            $table->string('mapsLink')->nullable();
             $table->time('open_time')->default('07:00:00');
             $table->time('close_time')->default('22:00:00');
             $table->boolean('is_active')->default(true);
