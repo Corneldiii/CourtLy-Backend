@@ -17,4 +17,13 @@ class SlotController extends Controller
 
         return response()->json($reslt);
     }
+
+    public function find(Request $request)
+    {
+        $slot = Slot::where('court_id',   $request->court_id)
+            ->where('date',       $request->date)
+            ->where('start_time', $request->start_time)
+            ->firstOrFail();
+        return response()->json($slot);
+    }
 }
